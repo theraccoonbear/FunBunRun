@@ -40,7 +40,7 @@ jobs:
           .github/scripts/publish-gh-pages.sh publish dist "pr-${PR_NUMBER}" "chore: deploy preview for PR #${PR_NUMBER}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pr-preview
           message: |
@@ -64,7 +64,7 @@ jobs:
           .github/scripts/publish-gh-pages.sh remove "pr-${PR_NUMBER}" "chore: remove preview for closed PR #${PR_NUMBER}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pr-preview
           message: Preview removed (PR closed).
